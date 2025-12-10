@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "agentcore-review": {
+      "type": "http",
+      "url": "${GATEWAY_URL}",
+      "headers": {
+        "Authorization": "Bearer ${KIRO_GATEWAY_BEARER}"
+      },
+      "env": {
+        "GATEWAY_URL": "${GATEWAY_URL}",
+        "KIRO_GATEWAY_BEARER": "${KIRO_GATEWAY_BEARER}"
+      },
+      "autoApprove": [
+        "kiro_review_artifacts"
+      ]
+    },
+    "github": {
+      "command": "uvx",
+      "args": ["@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PAT}",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "pull_requests.create",
+        "pull_requests.update",
+        "repos.get",
+        "issues.list"
+      ]
+    }
+  }
+}

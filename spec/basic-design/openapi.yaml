@@ -1,0 +1,162 @@
+openapi: 3.0.3
+info:
+  title: user API
+  description: ユーザー管理API
+  version: 1.0.0
+
+servers:
+  - url: /api
+    description: APIサーバー
+
+paths:
+  /user:
+    get:
+      summary: ユーザー一覧取得
+      description: 登録されている全ユーザーの一覧を取得する
+      operationId: getUserList
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserListResponse'
+
+    post:
+      summary: ユーザー登録
+      description: 新規ユーザーを登録する
+      operationId: createUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreateRequest'
+      responses:
+        '200':
+          description: 登録成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserCreateResponse'
+        '400':
+          description: バリデーションエラー（ユーザー名の文字数制限違反など）
+        '409':
+          description: ユーザーが既に存在する
+
+  /user/{id}:
+    get:
+      summary: ユーザー詳細取得
+      description: 指定したIDのユーザー情報を取得する
+      operationId: getUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ユーザーID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDetailResponse'
+        '404':
+          description: ユーザーが見つからない
+
+    put:
+      summary: ユーザー更新
+      description: 指定したIDのユーザー情報を更新する
+      operationId: updateUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ユーザーID
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdateRequest'
+      responses:
+        '200':
+          description: 更新成功
+        '400':
+          description: バリデーションエラー
+        '404':
+          description: ユーザーが見つからない
+        '409':
+          description: 更新後のユーザー名が既に存在する
+
+    delete:
+      summary: ユーザー削除
+      description: 指定したIDのユーザーを削除する
+      operationId: deleteUser
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: ユーザーID
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 削除成功（ユーザーが存在しない場合も成功として扱う）
+
+components:
+  schemas:
+    UserListResponse:
+      type: object
+      properties:
+        users:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserSummary'
+
+    UserSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ユーザーID
+        name:
+          type: string
+          description: ユーザー名
+
+    UserDetailResponse:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/UserSummary'
+
+    UserCreateRequest:
+      type: object
+      required:
+        - userName
+      properties:
+        userName:
+          type: string
+          description: ユーザー名（3文字以上20文字以下）
+          minLength: 3
+          maxLength: 20
+
+    UserCreateResponse:
+      type: object
+      properties:
+        createdUserId:
+          type: string
+          description: 作成されたユーザーのID
+
+    UserUpdateRequest:
+      type: object
+      properties:
+        userName:
+          type: string
+          description: 変更後のユーザー名（3文字以上20文字以下）
+          minLength: 3
+          maxLength: 20

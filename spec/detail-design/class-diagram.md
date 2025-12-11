@@ -21,7 +21,7 @@ classDiagram
 
     class UserListResponse {
         -List~UserSummary~ users
-        +getUserList() List~UserSummary~
+        +getUsers() List~UserSummary~
     }
 
     class UserSummary {
@@ -118,6 +118,7 @@ classDiagram
         -UserId id
         -UserName name
         -UserType type
+        +User(UserId id, UserName name, UserType type)
         +getId() UserId
         +getName() UserName
         +getType() UserType
@@ -126,6 +127,7 @@ classDiagram
 
     class UserId {
         -String value
+        +UserId(String value)
         +getValue() String
         +equals(Object o) boolean
         +hashCode() int
@@ -133,6 +135,7 @@ classDiagram
 
     class UserName {
         -String value
+        +UserName(String value)
         +getValue() String
         +equals(Object o) boolean
         +hashCode() int
@@ -168,11 +171,13 @@ classDiagram
 
     class UserNotFoundException {
         -String userId
+        +UserNotFoundException(String userId)
         +getUserId() String
     }
 
     class UserAlreadyExistsException {
         -String userName
+        +UserAlreadyExistsException(String userName)
         +getUserName() String
     }
 
@@ -333,6 +338,7 @@ classDiagram
   - `name`: ユーザー名（値オブジェクト）
   - `type`: ユーザー種別（列挙型）
 - **主要なメソッド**:
+  - `User(UserId, UserName, UserType)`: コンストラクタ
   - `changeName(UserName)`: ユーザー名変更
 
 #### UserId（値オブジェクト）
@@ -340,6 +346,7 @@ classDiagram
 - **主要な属性**:
   - `value`: ID文字列
 - **主要なメソッド**:
+  - `UserId(String)`: コンストラクタ
   - `getValue()`: 値の取得
   - `equals()`, `hashCode()`: 等価性判定
 
@@ -348,6 +355,7 @@ classDiagram
 - **主要な属性**:
   - `value`: 名前文字列
 - **主要なメソッド**:
+  - `UserName(String)`: コンストラクタ（バリデーション含む）
   - `getValue()`: 値の取得
   - `equals()`, `hashCode()`: 等価性判定
 
@@ -422,7 +430,7 @@ classDiagram
 ## パッケージ構成
 
 ```
-com.example.user/
+com.example/
 ├── controller/                    # Presentation層
 │   ├── UserController
 │   └── GlobalExceptionHandler
@@ -448,15 +456,14 @@ com.example.user/
 │   │   ├── User
 │   │   ├── UserId
 │   │   ├── UserName
-│   │   └── UserType
+│   │   ├── UserType
+│   │   ├── UserNotFoundException
+│   │   └── UserAlreadyExistsException
 │   ├── repository/
 │   │   ├── IUserRepository
 │   │   └── IUserFactory
-│   ├── service/
-│   │   └── UserService
-│   └── exception/
-│       ├── UserNotFoundException
-│       └── UserAlreadyExistsException
+│   └── service/
+│       └── UserService
 └── infrastructure/                # Infrastructure層
     └── mybatis/
         ├── repository/

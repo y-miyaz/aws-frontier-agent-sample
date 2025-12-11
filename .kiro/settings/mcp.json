@@ -25,8 +25,17 @@
       "autoApprove": [
         "pull_requests.create",
         "pull_requests.update",
+        "pull_requests.get",
+        "pull_requests.list",
+        "pull_requests.merge",
+        "pull_requests.close",
+        "branches.create",
+        "branches.get",
+        "branches.list",
         "repos.get",
-        "issues.list"
+        "issues.list",
+        "issues.create",
+        "issues.update"
       ]
     }
   }

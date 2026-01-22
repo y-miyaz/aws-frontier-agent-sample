@@ -6,14 +6,31 @@
       "headers": {
         "Authorization": "Bearer ${KIRO_GATEWAY_BEARER}"
       },
-      "env": {
-        "GATEWAY_URL": "${GATEWAY_URL}",
-        "KIRO_GATEWAY_BEARER": "${KIRO_GATEWAY_BEARER}"
-      },
       "autoApprove": [
         "kiro_review_artifacts"
       ]
     },
+    "aws-mcp": {
+      "command": "uvx",
+      "args": [
+        "mcp-proxy-for-aws@latest",
+        "https://aws-mcp.us-east-1.api.aws/mcp",
+        "--region",
+        "us-east-1",
+        "--metadata",
+        "AWS_REGION=ap-northeast-1"
+      ],
+      "env": {
+        "AWS_PROFILE": "default"
+      },
+      "disabled": false,
+      "autoApprove": [
+        "aws___search_documentation",
+        "aws___read_documentation",
+        "aws___recommend",
+        "aws___list_regions",
+        "aws___get_regional_availability"]
+   },
     "github": {
       "command": "uvx",
       "args": ["@modelcontextprotocol/server-github"],
@@ -23,19 +40,14 @@
       },
       "disabled": false,
       "autoApprove": [
-        "pull_requests.create",
         "pull_requests.update",
         "pull_requests.get",
         "pull_requests.list",
-        "pull_requests.merge",
-        "pull_requests.close",
         "branches.create",
         "branches.get",
         "branches.list",
         "repos.get",
-        "issues.list",
-        "issues.create",
-        "issues.update"
+        "issues.list"
       ]
     }
   }

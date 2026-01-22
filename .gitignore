@@ -25,3 +25,6 @@ replay_pid*
 
 # Environment variables and secrets
 .env
+
+# Review files
+review/

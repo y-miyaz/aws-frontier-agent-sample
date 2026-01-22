@@ -1,0 +1,1 @@
+AWSのサービスに関することは、aws-mcpのaws___search_documentationを使用して、検索してから作業を行うこと。
